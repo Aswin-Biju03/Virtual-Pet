@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtual Pet</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>Virtual Pet</h2>
+      <img
+        id="petImage"
+        class="pet-img"
+        src="https://media1.tenor.com/m/MKkJWYigjycAAAAC/cute-cat-cat-cute.gif"
+        alt="Pet"
+      />
+      <p>Happiness</p>
+      <div class="bar">
+        <div id="happinessBar" class="fill happiness"></div>
+      </div>
+      <p>Sleep</p>
+      <div class="bar">
+        <div id="sleepBar" class="fill sleep"></div>
+      </div>
+      <p>Energy</p>
+      <div class="bar">
+        <div id="energyBar" class="fill energy"></div>
+      </div>
+      <button id="feedBtn" onclick="feedPet()">Feed</button>
+      <button id="sleepBtn" onclick="toggleSleep()">Sleep</button>
+      <button id="playBtn" onclick="togglePlay()">Play</button>
+      <div id="gameOverScreen">
+        <h2>Game Over</h2>
+      </div>
+    </div>
+  </body>
+  <script src="./main.js"></script>
+</html>
