@@ -1,6 +1,7 @@
 let happiness = 100;
 let sleep = 100;
 let energy = 100;
+let score = 0;
 
 let isSleeping = false;
 let isPlaying = false;
@@ -10,6 +11,7 @@ let isGameOver = false;
 let sleepLoop;
 let playLoop;
 let feedTimeout;
+let scoreInterval;
 
 const happinessBar = document.getElementById("happinessBar");
 const sleepBar = document.getElementById("sleepBar");
@@ -25,7 +27,7 @@ const idleImg =
   "https://media1.tenor.com/m/MKkJWYigjycAAAAC/cute-cat-cat-cute.gif";
 const sleepImg =
   "https://media1.tenor.com/m/xUx5xVyX-2wAAAAC/cat-sleepy-cat.gif";
-const playImg = "https://media.tenor.com/vX-qFMkapQQAAAAi/cat-dancing.gif";
+const playImg = "https://media.tenor.com/kQA86PqyXZQAAAAm/small-dancing-white-cat-dance-funny.webp";
 const feedImg = "https://media.tenor.com/_wwJp3ncPDMAAAAi/bastisus-cat.gif";
 const deadImg = "https://media.tenor.com/AYMpLIY7OQcAAAAj/cat-meme.gif";
 
@@ -36,6 +38,7 @@ function gameOver() {
   clearInterval(sleepLoop);
   clearInterval(playLoop);
   clearTimeout(feedTimeout);
+  clearInterval(scoreInterval);
 
   petImage.src = deadImg;
   gameOverScreen.style.display = "block";
@@ -43,6 +46,40 @@ function gameOver() {
   feedBtn.disabled = true;
   sleepBtn.disabled = true;
   playBtn.disabled = true;
+}
+function startScore() {
+  scoreInterval = setInterval(() => {
+    if (isGameOver) return;
+
+    let points = 0;
+    points += 1;
+
+    if (happiness > 80) {
+      points += 3;
+    } else if (happiness > 50) {
+      points += 1;
+    }
+
+    if (sleep > 80) {
+      points += 3;
+    } else if (sleep > 50) {
+      points += 1;
+    }
+
+    if (energy > 80) {
+      points += 3;
+    } else if (energy > 50) {
+      points += 1;
+    }
+
+    if (happiness > 80 && sleep > 80 && energy > 80) {
+      points += 5; 
+    }
+
+    score += points;
+
+    document.getElementById("score").textContent = score;
+  }, 1000);
 }
 
 function updateBars() {
@@ -60,7 +97,6 @@ function feedPet() {
 
   isFeeding = true;
   petImage.src = feedImg;
-
   sleepBtn.disabled = true;
   playBtn.disabled = true;
 
@@ -123,11 +159,12 @@ function togglePlay() {
 
 const mainLoop = setInterval(() => {
   if (!isSleeping && !isPlaying && !isFeeding && !isGameOver) {
-    happiness = Math.max(happiness - 2, 0);
+    happiness = Math.max(happiness - 3, 0);
     sleep = Math.max(sleep - 1, 0);
-    energy = Math.max(energy - 1, 0);
+    energy = Math.max(energy - 2, 0);
   }
   updateBars();
-}, 2000);
+}, 1000);
 
 updateBars();
+startScore();

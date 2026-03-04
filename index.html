@@ -3,37 +3,53 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Virtual Pet</title>
+    <title>Mini Game Zone</title>
     <link rel="stylesheet" href="./style.css" />
   </head>
 
   <body>
+    <nav class="nav">
+      <h2 class="nav_head">Virtual Pet</h2>
+    </nav>
     <div class="container">
-      <h2>Virtual Pet</h2>
       <img
-        id="petImage"
+        style="border-radius: 50%"
         class="pet-img"
-        src="https://media1.tenor.com/m/MKkJWYigjycAAAAC/cute-cat-cat-cute.gif"
-        alt="Pet"
+        src="https://i.pinimg.com/736x/66/68/3a/66683ad1801d92a1b17b7211b21e9d04.jpg"
+        alt=""
       />
-      <p>Happiness</p>
-      <div class="bar">
-        <div id="happinessBar" class="fill happiness"></div>
-      </div>
-      <p>Sleep</p>
-      <div class="bar">
-        <div id="sleepBar" class="fill sleep"></div>
-      </div>
-      <p>Energy</p>
-      <div class="bar">
-        <div id="energyBar" class="fill energy"></div>
-      </div>
-      <button id="feedBtn" onclick="feedPet()">Feed</button>
-      <button id="sleepBtn" onclick="toggleSleep()">Sleep</button>
-      <button id="playBtn" onclick="togglePlay()">Play</button>
-      <div id="gameOverScreen">
-        <h2>Game Over</h2>
-      </div>
+      <h3>Virtual Cat</h3>
+      <a href="./game.html"
+        ><button
+          style="background-color: rgb(0, 199, 0); color: aliceblue"
+          class="btn"
+        >
+          Play Game
+        </button></a
+      >
+    </div>
+    <div class="game-description">
+      <h3>About The Game</h3>
+      <p>
+        Virtual Pet is an interactive browser game where you take care of a
+        digital pet by managing its Happiness, Sleep, and Energy levels. Your
+        goal is to keep the pet healthy and balanced for as long as possible. If
+        any stat reaches zero, the game ends.
+      </p>
+
+      <h3>How Scoring Works</h3>
+      <ul class="uList">
+        <li>+1 point every second for survival</li>
+        <li>+3 bonus points if Happiness is above 80%</li>
+        <li>+3 bonus points if Sleep is above 80%</li>
+        <li>+3 bonus points if Energy is above 80%</li>
+        <li>+5 Perfect Care Bonus if all stats are above 80%</li>
+      </ul>
+
+      <p>
+        The better you maintain balanced stats, the faster your score increases.
+        Strategic care and timely actions will help you achieve a high score!
+      </p>
     </div>
   </body>
   <script src="./main.js"></script>
